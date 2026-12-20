@@ -9,7 +9,8 @@ qianzhi-haiou-h5/
 ├── index.html            # 主页面（含 Organization JSON-LD 结构化数据）
 ├── assets/
 │   ├── css/style.css     # 样式
-│   └── img/              # logo（long / square）
+│   ├── img/              # logo、小琴童海报/图标
+│   └── video/            # 小琴童品牌片（网页压缩版）
 └── .nojekyll
 ```
 
