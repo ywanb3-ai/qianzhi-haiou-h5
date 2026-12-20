@@ -33,6 +33,19 @@
     "description": "千智海欧（青岛）人工智能科技有限公司是一家专注人工智能应用研究与落地的科技公司，业务覆盖人工智能应用软件开发、算法与基础软件、大数据服务及物联网应用。Qianzhi Haiou is an AI company focused on applied research and deployment of artificial intelligence."
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "小琴童 Little Pianist",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Android",
+    "inLanguage": ["zh-CN", "en", "ja", "ko", "es", "pt", "fr", "de"],
+    "description": "面向钢琴陪练场景的三端系统：学生端 App、老师端 App 与 Web 管理端，分别负责练、教评与运营管理。A three-part piano practice system: a student app, a teacher app, and a web admin console.",
+    "brand": { "@type": "Brand", "name": "千智海欧" },
+    "url": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/#products"
+  }
+  </script>
 </head>
 <body>
 
@@ -58,9 +71,10 @@
       <li><a href="#capabilities"><span class="no">02</span>核心能力 · Capabilities</a></li>
       <li><a href="#approach"><span class="no">03</span>技术理念 · Approach</a></li>
       <li><a href="#scenes"><span class="no">04</span>应用方向 · Focus</a></li>
-      <li><a href="#coming"><span class="no">05</span>即将上线 · Coming Soon</a></li>
-      <li><a href="#facts"><span class="no">06</span>资质信息 · Credentials</a></li>
-      <li><a href="#contact"><span class="no">07</span>联系我们 · Contact</a></li>
+      <li><a href="#products"><span class="no">05</span>产品 · Products</a></li>
+      <li><a href="#coming"><span class="no">06</span>即将上线 · Coming Soon</a></li>
+      <li><a href="#facts"><span class="no">07</span>资质信息 · Credentials</a></li>
+      <li><a href="#contact"><span class="no">08</span>联系我们 · Contact</a></li>
     </ul>
     <p class="meta">千智海欧（青岛）人工智能科技有限公司 · 山东 · 青岛<br>Qianzhi Haiou (Qingdao) AI Technology Co., Ltd.</p>
   </nav>
@@ -225,6 +239,82 @@
 
   <hr class="hair" />
 
+  <!-- ================= 产品 ================= -->
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="zh">产品</span><span class="sep">·</span>PRODUCTS</p>
+        <h2 class="sec-title">我们的产品<span class="en">Our Products</span></h2>
+        <p class="sec-sub">把能力做成产品，是我们对「落地」最直接的回答。「小琴童」是我们产品中的一员：围绕钢琴陪练，拆成练、教、管三个系统。<span class="en">Turning capability into products is our most direct answer to deployment. Little Pianist is one of our products: a piano-practice suite split into three systems—practice, teaching, and administration.</span></p>
+      </div>
+
+      <div class="product reveal">
+        <div class="product-head">
+          <div>
+            <p class="product-tag">产品 · PRODUCT</p>
+            <h3>小琴童<span class="en">Little Pianist</span></h3>
+            <p class="product-lead">一套面向钢琴陪练场景的三端系统：孩子在家跟弹练习，老师远程布置作业与回课点评，机构在后台统一管理账号、内容与运营数据。</p>
+            <p class="product-lead en">A three-part system for piano practice: children practice at home, teachers assign homework and review lessons remotely, and administrators manage accounts, content, and operational data in one place.</p>
+          </div>
+          <ul class="product-meta">
+            <li><span class="k">平台 · Platform</span>Android · Web</li>
+            <li><span class="k">形态 · Form</span>App + App + Web</li>
+            <li><span class="k">语言 · Languages</span>8 种 · 8 languages</li>
+            <li><span class="k">联网 · Network</span>核心练习可离线 · Offline-first</li>
+          </ul>
+        </div>
+
+        <div class="systems">
+          <article class="system">
+            <div class="idx">01 · 练</div>
+            <h4>学生端 App</h4>
+            <p class="sys-en">Student App · Practice</p>
+            <p>面向孩子的练琴端。连接电钢琴或使用屏幕键盘，跟着整谱练习，实时得到判分与星级反馈。</p>
+            <p class="en">The practice app for children: connect a digital piano or use the on-screen keyboard, follow the full score, and get instant scoring and star ratings.</p>
+            <ul>
+              <li>USB / BLE-MIDI 电钢琴连接，断线重连与触键延迟校准</li>
+              <li>整谱渲染与跟弹：分手、变速、循环、节拍器、选段</li>
+              <li>认音、识谱与音符楼梯；练习记录与家长报告</li>
+              <li>81 首随包曲目、MusicXML 导入与在线曲库</li>
+            </ul>
+          </article>
+
+          <article class="system">
+            <div class="idx">02 · 教</div>
+            <h4>老师端 App</h4>
+            <p class="sys-en">Teacher App · Teach &amp; Review</p>
+            <p>老师的随身工作台。查看学生名册与回课报告，布置作业、写回课点评，点评会出现在学生的回课报告里。</p>
+            <p class="en">A teacher's pocket workspace: rosters and lesson reports, homework assignment, and lesson comments that appear in the student's report.</p>
+            <ul>
+              <li>老师登录、学生名册与六位绑定码</li>
+              <li>作业码 / 二维码布置，学生扫码即可导入</li>
+              <li>回课报告与点评，支持导出 PNG / PDF</li>
+              <li>课堂陪练只演示不判分，含曲库与作业模板</li>
+            </ul>
+          </article>
+
+          <article class="system">
+            <div class="idx">03 · 管</div>
+            <h4>Web 管理端</h4>
+            <p class="sys-en">Web Admin · Operate</p>
+            <p>机构侧的轻量后台。把绑定、作业、回课与发版记录收在一处，负责内容、模板与数据备份。</p>
+            <p class="en">A lightweight web console for operators: binding, homework, lesson reviews, and release records in one place, plus content, templates, and backups.</p>
+            <ul>
+              <li>老师账号、学生绑定、作业与回课统一管理</li>
+              <li>回课点评与报告归档，支持数据导出</li>
+              <li>曲库、作业模板与多语言文案校验</li>
+              <li>登录限流、会话失效与备份恢复</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="product-flow"><span class="step">老师布置作业</span><span class="arrow">→</span><span class="step">孩子在家跟弹</span><span class="arrow">→</span><span class="step">老师查看回课并点评</span><span class="arrow">→</span><span class="step">家长看到反馈</span><span class="en">Assign · Practice · Review · Feedback</span></p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hair" />
+
   <!-- ================= 即将上线 ================= -->
   <section id="coming" class="soft">
     <div class="wrap">
@@ -233,8 +323,8 @@
         <h2 class="sec-title">我们的 App，即将登陆应用市场<span class="en">Our apps are coming to app marketplaces</span></h2>
       </div>
       <div class="coming reveal">
-        <p class="lead">我们会往 Google Play、Apple 等市场上，投放高质量的 AI 驱动的 App。敬请期待！</p>
-        <p class="lead en">We are bringing high-quality, AI-driven apps to marketplaces including Google Play and Apple. Stay tuned!</p>
+        <p class="lead">我们的产品「小琴童」，以及后续更多 AI 驱动的 App，将陆续登陆 Google Play 等应用市场。</p>
+        <p class="lead en">Little Pianist and more AI-driven apps to come will arrive on marketplaces including Google Play.</p>
         <div class="chips">
           <span class="chip strong">Google Play</span>
           <span class="chip strong">Apple App Store</span>
