@@ -22,7 +22,7 @@ qianzhi-haiou-h5/
 
 ## 多语言
 
-- 当前已上线：**中文（zh-CN）/ English（en）**；语言切换器在页头右侧。
+- 当前已上线：**中文（zh-CN）/ English（en）/ 日本語（ja）/ 한국어（ko）**；语言切换器在页头右侧。
 - 源模板是 `templates/index.html`，不要直接改 `index.html` 或 `en/index.html`，它们会被重新生成。
 - 生成命令：
 
@@ -32,7 +32,7 @@ python3 scripts/build_i18n.py --all
 
 - 新增语言：在 `i18n/` 添加 `<lang>.json`（英文→目标语言），重跑上面的命令；语言切换器、hreflang 和 sitemap 会自动加入该语言。
 - 英文文案在 `i18n/en.json`（中文→英文）；中文页面沿用模板里的中英双语排版。
-- 其余 6 种（ja / ko / es / pt / fr / de）尚未翻译；补齐 JSON 后即可生成对应 `/ja/`、`/ko/` 等静态页。
+- 其余 4 种（es / pt / fr / de）尚未翻译；补齐 JSON 后即可生成对应 `/es/`、`/pt/` 等静态页。
 
 ## 部署
 

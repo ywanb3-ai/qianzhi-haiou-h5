@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>천즈하이어우(칭다오) 인공지능과학기술유한공사 · AI 응용 구현 | Qianzhi Haiou AI</title>
+<meta content="천즈하이어우는 AI 응용 연구와 구현에 집중하는 기술 기업입니다. AI 애플리케이션, 알고리즘, 빅데이터, IoT를 다루며, 제품 ‘Little Pianist’는 피아노 연습을 위한 세 가지 시스템으로 구성됩니다." name="description"/>
+<meta content="#234e70" name="theme-color"/>
+<meta content="천즈하이어우 · AI 응용 구현 | Qianzhi Haiou AI" property="og:title"/>
+<meta content="대규모 모델, 알고리즘, 엔지니어링을 기업이 실제로 사용할 수 있는 제품과 솔루션으로 바꿉니다. ‘Little Pianist’는 아이의 연습을 마지막까지 함께합니다." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/img/xiaoqintong-og.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Little Pianist · 아이의 연습을 마지막까지" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/img/xiaoqintong-og.jpg" name="twitter:image"/>
+<link href="../assets/img/mark.png" rel="icon"/>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "천즈하이어우(칭다오) 인공지능과학기술유한공사",
+  "alternateName": "Qianzhi Haiou",
+  "url": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/",
+  "foundingDate": "2021-11-11",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "중국 산둥성 칭다오시 서해안신구(황다오)",
+    "addressRegion": "산둥성",
+    "addressCountry": "CN"
+  },
+  "description": "천즈하이어우는 AI 응용 연구와 구현에 특화된 기술 기업입니다. AI 애플리케이션 소프트웨어, 알고리즘과 기반 소프트웨어, 빅데이터, IoT를 다룹니다."
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Little Pianist",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Android",
+  "inLanguage": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "es",
+    "pt-BR",
+    "fr",
+    "de"
+  ],
+  "description": "피아노 연습을 위한 세 가지 시스템: 학생용 앱, 선생님용 앱, 웹 관리 콘솔.",
+  "brand": {
+    "@type": "Brand",
+    "name": "천즈하이어우"
+  },
+  "url": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/ko/#products"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Little Pianist · 아이의 연습을 마지막까지",
+  "description": "30초 브랜드 필름: 음 오류 찾기, 4차원 평가, 88건반 키보드, 오프라인 연습, 선생님 과제까지.",
+  "thumbnailUrl": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/img/xiaoqintong-promo-poster.jpg",
+  "uploadDate": "2026-12-20",
+  "duration": "PT30S",
+  "contentUrl": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/video/xiaoqintong-promo.mp4",
+  "embedUrl": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/ko/#products",
+  "publisher": {
+    "@type": "Organization",
+    "name": "천즈하이어우(칭다오) 인공지능과학기술유한공사"
+  }
+}</script>
+<link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/ko/" rel="canonical"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/" hreflang="zh-CN" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/en/" hreflang="en" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/ja/" hreflang="ja" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/ko/" hreflang="ko" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/" hreflang="x-default" rel="alternate"/></head>
+<body>
+
+<header class="site-header">
+<div class="wrap nav-inner">
+<a aria-label="천즈하이어우 홈" class="brand" href="#top">
+<img alt="" class="mark" src="../assets/img/mark.png"/>
+<span class="wordmark">
+<span class="zh">千智海欧</span>
+<span class="en">QIANZHI HAIOU</span>
+</span>
+</a>
+<div class="nav-actions"><div class="lang-switch"><label class="sr-only" for="langSelect">Language</label><select aria-label="Language" class="lang-select" id="langSelect" onchange="if(this.value)location.href=this.value"><option value="../">中文</option><option value="../en/">English</option><option value="../ja/">日本語</option><option selected="selected" value="../ko/">한국어</option></select></div><button aria-expanded="false" aria-label="메뉴 열기" class="nav-toggle" id="navToggle"><span></span></button></div>
+</div>
+</header>
+
+<nav aria-hidden="true" class="nav-overlay" id="navOverlay">
+<button aria-label="메뉴 닫기" class="close" id="navClose">×</button>
+<ul>
+<li><a href="#about"><span class="no">01</span>About</a></li>
+<li><a href="#capabilities"><span class="no">02</span>주요 역량</a></li>
+<li><a href="#approach"><span class="no">03</span>Approach</a></li>
+<li><a href="#scenes"><span class="no">04</span>Focus</a></li>
+<li><a href="#products"><span class="no">05</span>Products</a></li>
+<li><a href="#coming"><span class="no">06</span>Coming soon</a></li>
+<li><a href="#facts"><span class="no">07</span>Credentials</a></li>
+<li><a href="#contact"><span class="no">08</span>문의하기</a></li>
+</ul>
+<p class="meta">천즈하이어우(칭다오) 인공지능과학기술유한공사 · 칭다오시, 산둥성</p>
+</nav>
+
+<section class="hero" id="top">
+<div class="wrap">
+<p class="eyebrow">AI 애플리케이션 · 연구와 구현</p>
+<h1>AI를,<br/><span class="hl">실제로 쓰이게</span></h1>
+<p class="lead">천즈하이어우는 AI 응용 연구와 구현에 집중하는 기술 기업입니다. 대규모 모델, 알고리즘, 엔지니어링을 기업이 실제로 사용할 수 있는 제품과 솔루션으로 바꿉니다.</p>
+
+<div class="hero-actions">
+<a class="btn btn-primary" href="#capabilities">주요 역량</a>
+<a class="btn btn-ghost" href="#contact">문의하기</a>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">회사 소개</span></p>
+<h2 class="sec-title">천즈하이어우 소개</h2>
+<p class="sec-sub">‘구현’을 최우선으로 하는 AI 기업.</p>
+</div>
+<div class="about-grid about">
+<div class="reveal">
+<p>천즈하이어우(칭다오) 인공지능과학기술유한공사는 2021년에 설립되었으며, 중국 산둥성 칭다오시 서해안신구(황다오)에 자리하고 있습니다. 창업 초기부터 ‘구현 중심’ AI 기업으로 자리매김해 왔습니다.</p>
+
+<p>우리의 질문은 단순합니다. AI 기술이 어떻게 실제 업무에 들어가 가치를 만들 수 있을까? 이를 위해 역량을 소프트웨어, 알고리즘, 데이터 서비스로 제공 가능한 형태로 나누고, 데모나 발표 자료에 머물지 않습니다.</p>
+
+<p>AI 애플리케이션 개발부터 알고리즘, 빅데이터, IoT까지 하나의 흐름으로 일합니다. 기술이 기업 안에서 작동하고, 계속 쓰이며, 측정 가능하게 만드는 일입니다.</p>
+
+</div>
+<div class="stat-row reveal">
+<div class="stat"><div class="num">2021</div><div class="lab">설립</div></div>
+<div class="stat"><div class="num">칭다오</div><div class="lab">서해안신구</div></div>
+<div class="stat"><div class="num">AI</div><div class="lab">AI 응용</div></div>
+<div class="stat"><div class="num">지식재산+</div><div class="lab">연구개발</div></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="capabilities">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">주요 역량</span></p>
+<h2 class="sec-title">주요 역량</h2>
+<p class="sec-sub">아래 분야는 당사 영업허가증에 기재된 사업 범위에 해당하며, 실제로 연구개발에 투자하는 영역입니다.</p>
+</div>
+<div class="grid reveal">
+<div class="card">
+<div class="idx">01</div>
+<h3>AI 애플리케이션 소프트웨어 개발</h3>
+<p>구체적인 업무 시나리오를 위한 AI 애플리케이션과 시스템을 개발하고, 모델 역량을 실제로 사용할 수 있는 제품으로 완성합니다.</p>
+
+</div>
+<div class="card">
+<div class="idx">02</div>
+<h3>AI 알고리즘과 기반 소프트웨어</h3>
+<p>알고리즘 연구, 모델 학습, 추론 최적화, 그리고 이를 뒷받침하는 기반 소프트웨어와 툴체인.</p>
+
+</div>
+<div class="card">
+<div class="idx">03</div>
+<h3>빅데이터 서비스</h3>
+<p>데이터 수집, 거버넌스, 컴퓨팅, 인사이트. AI에 신뢰할 수 있는 ‘연료’와 개선 피드백을 제공합니다.</p>
+
+</div>
+<div class="card">
+<div class="idx">04</div>
+<h3>IoT 기술과 응용</h3>
+<p>기기 연결, 엣지 컴퓨팅, IoT 데이터 연동으로 AI를 물리적 세계와 현장에 전달합니다.</p>
+
+</div>
+<div class="card">
+<div class="idx">05</div>
+<h3>공공 서비스 플랫폼과 기술 컨설팅</h3>
+<p>기관과 기업을 위해 AI 플랫폼 구축, 기술 선택, 구현 경로 컨설팅을 제공합니다.</p>
+
+</div>
+<div class="card">
+<div class="idx">06</div>
+<h3>산업 솔루션</h3>
+<p>위 역량을 결합해 문서 지능, 지능형 Q&amp;A, 데이터 인사이트 등에서 엔드투엔드 구현을 수행합니다.</p>
+
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="approach">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">일하는 방식</span></p>
+<h2 class="sec-title">일하는 방식</h2>
+<p class="sec-sub">‘할 가치가 있는가’를 판단하는 단순한 원칙입니다.</p>
+</div>
+<div class="principle reveal">
+<div class="row">
+<div class="no">01</div>
+<div><h3>실용적 구현</h3><p>유행을 쫓지 않습니다. 업무에 쓸 수 있는지, 쓸 가치가 있는지를 먼저 보고 투자를 결정합니다.</p></div>
+</div>
+<div class="row">
+<div class="no">02</div>
+<div><h3>데이터 기반</h3><p>직감이나 발표 자료가 아니라 실제 데이터와 피드백으로 개선합니다.</p></div>
+</div>
+<div class="row">
+<div class="no">03</div>
+<div><h3>통제 가능하고 설명 가능</h3><p>중요한 상황에서는 사람의 개입과 결과 추적 가능성을 남겨 AI가 신뢰받도록 합니다.</p></div>
+</div>
+<div class="row">
+<div class="no">04</div>
+<div><h3>엔지니어링 우선</h3><p>보기 좋아도 구현할 수 없는 안보다 안정적으로 작동하는 안을 우선합니다.</p></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="scenes">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">적용 분야</span></p>
+<h2 class="sec-title">집중하는 적용 분야</h2>
+<p class="sec-sub">당사 역량이 지원할 수 있는 대표적인 시나리오입니다. 실제 구현은 고객의 업무와 데이터에 맞춰 진행합니다.</p>
+</div>
+<div class="scene reveal">
+<div class="item">
+<h3>지능형 문서 처리</h3>
+<p>계약서, 보고서, 양식 등 비정형 문서의 추출, 검토, 생성.</p>
+
+</div>
+<div class="item">
+<h3>지능형 Q&amp;A와 고객 서비스</h3>
+<p>기업 자체 지식에 기반한 어시스턴트와 대화 시스템.</p>
+
+</div>
+<div class="item">
+<h3>데이터 인사이트</h3>
+<p>업무 데이터에서 이상, 추세, 실행 가능한 제안을 자동으로 찾아냅니다.</p>
+
+</div>
+<div class="item">
+<h3>기기와 IoT 지능</h3>
+<p>IoT 데이터를 활용한 예지 보전과 운영 최적화.</p>
+
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="products">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">제품</span></p>
+<h2 class="sec-title">제품</h2>
+<p class="sec-sub">역량을 제품으로 만드는 것이 ‘구현’에 대한 가장 직접적인 답입니다. ‘Little Pianist’는 그중 하나로, 피아노 연습을 ‘연습·지도·관리’ 세 시스템으로 나눕니다.</p>
+</div>
+<div class="product reveal">
+<div class="product-head">
+<div class="product-title">
+<img alt="Little Pianist 앱 아이콘" class="product-icon" height="52" src="../assets/img/xiaoqintong-icon.png" width="52"/>
+<div>
+<p class="product-tag">PRODUCT</p>
+<h3>Little Pianist</h3>
+<p class="product-lead">피아노 연습을 위한 세 가지 시스템. 아이는 집에서 연주하고, 선생님은 원격으로 과제를 내고 수업을 돌아보며, 관리자는 계정, 콘텐츠, 운영 데이터를 한곳에서 관리합니다.</p>
+
+</div>
+</div>
+<ul class="product-meta">
+<li><span class="k">플랫폼</span>Android · Web</li>
+<li><span class="k">형태</span>App + App + Web</li>
+<li><span class="k">언어</span>8개 언어</li>
+<li><span class="k">네트워크</span>핵심 연습은 오프라인에서도 가능</li>
+</ul>
+</div>
+<div class="product-film">
+<div class="film-frame">
+<video aria-label="Little Pianist 브랜드 필름: 아이의 연습을 마지막까지" controls="" playsinline="" poster="../assets/img/xiaoqintong-promo-poster.jpg" preload="none">
+<source src="../assets/video/xiaoqintong-promo.mp4" type="video/mp4"/>브라우저에서 동영상을 재생할 수 없습니다.<a href="../assets/video/xiaoqintong-promo.mp4">다운로드하여 보기</a>.</video>
+</div>
+<div class="film-meta">
+<p class="film-kicker">브랜드 필름 · 2026.12</p>
+<p class="film-title">아이의 연습을 마지막 한 번까지 함께</p>
+<p class="film-note">30초로 연습 흐름을 소개 · 중국어 브랜드 필름. 실제 화면은 앱과 다를 수 있습니다.</p>
+</div>
+</div>
+<div class="shots">
+<div class="shots-head">
+<p class="film-kicker">화면</p>
+<p class="shots-note">Android 실기기 스크린샷 · 중국어 UI</p>
+</div>
+<div class="shots-grid">
+<figure class="shot">
+<img alt="Little Pianist 홈: ‘두 마리 호랑이’를 선택한 악보와 키보드" height="1780" loading="lazy" src="../assets/img/xiaoqintong-shot-home.jpg" width="1080"/>
+<figcaption><b>홈</b>· 곡 선택, 악보, 키보드</figcaption>
+</figure>
+<figure class="shot">
+<img alt="Little Pianist 음 찾기: G#4 연주" height="1900" loading="lazy" src="../assets/img/xiaoqintong-shot-notes.jpg" width="1080"/>
+<figcaption><b>음 찾기</b>· 음별 판정과 진행</figcaption>
+</figure>
+<figure class="shot">
+<img alt="Little Pianist 결과: 별 다섯 개, 정답률 100%" height="1600" loading="lazy" src="../assets/img/xiaoqintong-shot-result.jpg" width="1080"/>
+<figcaption><b>결과</b>· 별 다섯 개와 4차원 피드백</figcaption>
+</figure>
+</div>
+</div>
+<div class="systems">
+<article class="system">
+<div class="idx">01 · 연습</div>
+<h4>학생용 앱</h4>
+<p class="sys-en">학생용 앱 · 연습</p>
+<p>아이를 위한 연습 앱. 디지털 피아노 또는 화면 키보드에 연결해 전체 악보를 따라 연습하고, 즉시 점수와 별 피드백을 받습니다.</p>
+
+<ul>
+<li>USB / BLE-MIDI 디지털 피아노 연결, 재연결 및 건반 지연 보정</li>
+<li>전체 악보 렌더링과 따라 연주: 한 손, 속도, 반복, 메트로놈, 구간</li>
+<li>음 찾기, 시창, 음표 계단. 연습 기록과 학부모 리포트</li>
+<li>내장 81곡, MusicXML 가져오기, 온라인 악보 라이브러리</li>
+</ul>
+</article>
+<article class="system">
+<div class="idx">02 · 지도</div>
+<h4>선생님용 앱</h4>
+<p class="sys-en">선생님용 앱 · 지도와 피드백</p>
+<p>선생님을 위한 휴대용 워크스페이스. 학생 명단과 수업 리포트를 확인하고, 과제를 내고, 수업 코멘트를 작성합니다. 코멘트는 학생 리포트에 표시됩니다.</p>
+
+<ul>
+<li>선생님 로그인, 학생 명단, 6자리 연결 코드</li>
+<li>과제 코드 / QR 코드로 출제. 학생은 스캔해 가져오기</li>
+<li>수업 리포트와 코멘트, PNG / PDF 내보내기</li>
+<li>수업 반주는 채점 없이 시연만. 악보 라이브러리와 과제 템플릿 포함</li>
+</ul>
+</article>
+<article class="system">
+<div class="idx">03 · 관리</div>
+<h4>웹 관리</h4>
+<p class="sys-en">웹 관리 · 운영</p>
+<p>운영자를 위한 가벼운 웹 콘솔. 연결, 과제, 수업 피드백, 릴리스 기록을 한곳에 모으고 콘텐츠, 템플릿, 백업을 관리합니다.</p>
+
+<ul>
+<li>선생님 계정, 학생 연결, 과제와 수업 피드백 통합 관리</li>
+<li>수업 코멘트와 리포트 보관, 데이터 내보내기</li>
+<li>악보 라이브러리, 과제 템플릿, 다국어 문구 검수</li>
+<li>로그인 제한, 세션 무효화, 백업/복원</li>
+</ul>
+</article>
+</div>
+<p class="product-flow"><span class="step">선생님이 과제를 내고</span><span class="arrow">→</span><span class="step">아이가 집에서 연습</span><span class="arrow">→</span><span class="step">선생님이 수업을 보고 코멘트</span><span class="arrow">→</span><span class="step">학부모가 피드백 확인</span></p>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section class="soft" id="coming">
+<div class="wrap">
+<div class="section-head reveal" style="text-align:center;">
+<p class="kicker" style="justify-content:center;"><span class="zh">출시 예정</span></p>
+<h2 class="sec-title">앱을 앱스토어에 출시 예정</h2>
+</div>
+<div class="coming reveal">
+<p class="lead">‘Little Pianist’와 앞으로 선보일 AI 기반 앱을 Google Play 등 앱스토어에 순차적으로 출시합니다.</p>
+
+<div class="chips">
+<span class="chip strong">Google Play</span>
+<span class="chip strong">Apple App Store</span>
+<span class="chip">더 많은 플랫폼도 순차 지원</span>
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="facts">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">회사 정보</span></p>
+<h2 class="sec-title">회사 정보</h2>
+<p class="sec-sub">아래는 영업허가증에서 추출한 공개 정보입니다. 확인용으로 게시합니다.</p>
+</div>
+<div class="facts reveal">
+<div class="row"><div class="k">회사명</div><div class="v">천즈하이어우(칭다오) 인공지능과학기술유한공사</div></div>
+<div class="row"><div class="k">기업 유형</div><div class="v">유한책임회사(자연인 투자 또는 지배)</div></div>
+<div class="row"><div class="k">설립일</div><div class="v mono">2021년 11월 11일</div></div>
+<div class="row"><div class="k">주소</div><div class="v">중국 산둥성 칭다오시 서해안신구(황다오)</div></div>
+<div class="row"><div class="k">사업 범위</div><div class="v">AI 애플리케이션 소프트웨어 개발; AI 공공 서비스 플랫폼 기술 컨설팅; 소프트웨어 개발; AI 이론·알고리즘 소프트웨어 개발; AI 기반 소프트웨어 개발; 빅데이터 서비스; IoT 기술 서비스; IoT 기술 연구개발; IoT 응용 서비스.</div></div>
+</div>
+<p class="note-box">참고: 등록 기관과 승인일은 영업허가증 원본을 기준으로 합니다. 법정대표자와 통일사회신용코드는 개인정보 보호를 위해 공개하지 않습니다. 확인이 필요하시면 아래로 문의해 주세요.<br/></p>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="contact">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">문의하기</span></p>
+<h2 class="sec-title">문의하기</h2>
+<p class="sec-sub">비즈니스 상담, 기술 컨설팅, 공동 연구개발 모두 환영합니다.</p>
+</div>
+<div class="contact-grid contact reveal">
+<div class="item">
+<div class="k">주소</div>
+<div class="v">중국 산둥성 칭다오시 서해안신구(황다오)</div>
+</div>
+
+<div class="item">
+<div class="k">비즈니스 이메일</div>
+<div class="v"><a href="mailto:qzhoai@163.com">qzhoai@163.com</a></div>
+</div>
+<div class="item">
+<div class="k">협력 방식</div>
+<div class="v">비즈니스 상담 · 기술 컨설팅 · 공동 연구개발 · 플랫폼 구축</div>
+</div>
+<div class="item">
+<div class="k">소재지</div>
+<div class="v">중국 산둥성 칭다오시 서해안신구(황다오)</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-top">
+<img alt="" class="mark" src="../assets/img/mark.png"/>
+<span class="name">천즈하이어우(칭다오) 인공지능과학기술유한공사</span>
+</div>
+<p class="footer-meta">© 2021–2026 천즈하이어우(칭다오) 인공지능과학기술유한공사 · AI 응용 구현<br/>
+<br/>
+<span class="ai-friendly">본 사이트는 AI 친화적입니다</span>. 검색엔진과 AI가 이해할 수 있도록 구조화 데이터(JSON-LD)를 포함합니다.<br/>
+
+</p>
+</div>
+</footer>
+<script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var overlay = document.getElementById('navOverlay');
+      var close = document.getElementById('navClose');
+      function open() { overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); toggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+      function shut() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+      toggle.addEventListener('click', open);
+      close.addEventListener('click', shut);
+      overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', shut); });
+
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add('in'); });
+      }
+    })();
+  </script>
+</body>
+</html>

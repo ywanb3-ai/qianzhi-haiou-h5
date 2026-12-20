@@ -119,7 +119,7 @@ def prepare(soup: BeautifulSoup) -> None:
             children = [c for c in box.contents if not (isinstance(c, NavigableString) and not c.strip())]
 
 
-def translate(soup: BeautifulSoup, mapping: dict, kicker_map: dict, missing: set[str]) -> None:
+def translate(soup: BeautifulSoup, mapping: dict, kicker_map: dict, missing: set[str], source: str = 'zh') -> None:
     for k in soup.select(".kicker .zh"):
         t = clean(k.get_text(" ", strip=True))
         if t in kicker_map:
@@ -131,26 +131,42 @@ def translate(soup: BeautifulSoup, mapping: dict, kicker_map: dict, missing: set
         parent = node.parent
         if parent is None or parent.name in ("script", "style", "title"):
             continue
-        if parent.find_parent(class_="wordmark"):
+        if parent.find_parent(class_="wordmark") or parent.find_parent(class_="kicker"):
+            continue
+        if not isinstance(parent, Tag):
+            continue
+        if parent.name in ('html', 'head'):
             continue
         t = clean(str(node))
-        if not t or not ZH.search(t):
+        if not t or t == 'html':
             continue
+        if source == 'zh':
+            if not ZH.search(t):
+                continue
+        else:
+            if not re.search(r'[A-Za-z]', t):
+                continue
+            if t in ('Google Play', 'Apple App Store', 'qzhoai@163.com'):
+                continue
         if t in mapping:
             node.replace_with(mapping[t])
         else:
             missing.add(t)
 
 
-def translate_attrs(soup: BeautifulSoup, attrs: dict, missing: set[str]) -> None:
+def translate_attrs(soup: BeautifulSoup, attrs: dict, missing: set[str], source: str = 'zh') -> None:
     for el in soup.find_all(True):
         for a in ("alt", "aria-label", "title"):
             v = el.get(a)
             if not v:
                 continue
             t = clean(v)
-            if not ZH.search(t):
-                continue
+            if source == 'zh':
+                if not ZH.search(t):
+                    continue
+            else:
+                if not re.search(r'[A-Za-z]', t):
+                    continue
             if t in attrs:
                 el[a] = attrs[t]
             else:
@@ -327,10 +343,11 @@ def build_lang(lang: str, en_dom: BeautifulSoup | None = None) -> None:
         soup = copy.deepcopy(en_dom)
         data = load_json(f"{lang}.json")
         missing: set[str] = set()
-        translate(soup, data["text"], data["kickers"], missing)
-        translate_attrs(soup, data.get("attrs", {}), missing)
+        translate(soup, data["text"], data["kickers"], missing, source='en')
+        translate_attrs(soup, data.get("attrs", {}), missing, source='en')
         if missing:
             raise SystemExit(f"{lang}.json missing: " + json.dumps(sorted(missing), ensure_ascii=False, indent=2))
+        localize_jsonld(soup, lang, data["meta"])
     add_head(soup, lang, data["meta"])
     add_switcher(soup, lang, prefix)
     rewrite_assets(soup, prefix)

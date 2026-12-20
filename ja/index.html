@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>千智海欧（青島）人工智能科技有限公司 · AI応用の実装 | Qianzhi Haiou AI</title>
+<meta content="千智海欧は、AIの応用研究と実装に取り組むテクノロジー企業です。AIアプリケーション、アルゴリズム、ビッグデータ、IoTを手がけ、製品「Little Pianist」はピアノ練習を支える3つのシステムで構成されています。" name="description"/>
+<meta content="#234e70" name="theme-color"/>
+<meta content="千智海欧 · AI応用の実装 | Qianzhi Haiou AI" property="og:title"/>
+<meta content="大規模モデル、アルゴリズム、エンジニアリングを、企業が実際に使える製品とソリューションに変えます。製品「Little Pianist」は、子どもの練習を最後の一回まで支えます。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/img/xiaoqintong-og.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Little Pianist · 子どもの練習を最後の一回まで" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/img/xiaoqintong-og.jpg" name="twitter:image"/>
+<link href="../assets/img/mark.png" rel="icon"/>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "千智海欧（青島）人工智能科技有限公司",
+  "alternateName": "千智海欧 / Qianzhi Haiou",
+  "url": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/",
+  "foundingDate": "2021-11-11",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "中国山東省青島市西海岸新区（黄島）",
+    "addressRegion": "山東省",
+    "addressCountry": "CN"
+  },
+  "description": "千智海欧は、AIの応用研究と実装に特化したテクノロジー企業です。AIアプリケーションソフトウェア、アルゴリズムと基盤ソフトウェア、ビッグデータ、IoTを手がけています。"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Little Pianist",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Android",
+  "inLanguage": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "es",
+    "pt-BR",
+    "fr",
+    "de"
+  ],
+  "description": "ピアノ練習を支える3つのシステム：生徒用アプリ、先生用アプリ、Web管理コンソール。",
+  "brand": {
+    "@type": "Brand",
+    "name": "千智海欧"
+  },
+  "url": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/ja/#products"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Little Pianist · 子どもの練習を最後の一回まで",
+  "description": "30秒のブランドフィルム：音の間違い特定、4次元評価、88鍵キーボード、オフライン練習、先生の課題まで。",
+  "thumbnailUrl": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/img/xiaoqintong-promo-poster.jpg",
+  "uploadDate": "2026-12-20",
+  "duration": "PT30S",
+  "contentUrl": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/assets/video/xiaoqintong-promo.mp4",
+  "embedUrl": "https://ywanb3-ai.github.io/qianzhi-haiou-h5/ja/#products",
+  "publisher": {
+    "@type": "Organization",
+    "name": "千智海欧（青島）人工智能科技有限公司"
+  }
+}</script>
+<link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/ja/" rel="canonical"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/" hreflang="zh-CN" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/en/" hreflang="en" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/ja/" hreflang="ja" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/ko/" hreflang="ko" rel="alternate"/><link href="https://ywanb3-ai.github.io/qianzhi-haiou-h5/" hreflang="x-default" rel="alternate"/></head>
+<body>
+
+<header class="site-header">
+<div class="wrap nav-inner">
+<a aria-label="千智海欧ホーム" class="brand" href="#top">
+<img alt="" class="mark" src="../assets/img/mark.png"/>
+<span class="wordmark">
+<span class="zh">千智海欧</span>
+<span class="en">QIANZHI HAIOU</span>
+</span>
+</a>
+<div class="nav-actions"><div class="lang-switch"><label class="sr-only" for="langSelect">Language</label><select aria-label="Language" class="lang-select" id="langSelect" onchange="if(this.value)location.href=this.value"><option value="../">中文</option><option value="../en/">English</option><option selected="selected" value="../ja/">日本語</option><option value="../ko/">한국어</option></select></div><button aria-expanded="false" aria-label="メニューを開く" class="nav-toggle" id="navToggle"><span></span></button></div>
+</div>
+</header>
+
+<nav aria-hidden="true" class="nav-overlay" id="navOverlay">
+<button aria-label="メニューを閉じる" class="close" id="navClose">×</button>
+<ul>
+<li><a href="#about"><span class="no">01</span>About</a></li>
+<li><a href="#capabilities"><span class="no">02</span>できること</a></li>
+<li><a href="#approach"><span class="no">03</span>Approach</a></li>
+<li><a href="#scenes"><span class="no">04</span>Focus</a></li>
+<li><a href="#products"><span class="no">05</span>Products</a></li>
+<li><a href="#coming"><span class="no">06</span>Coming soon</a></li>
+<li><a href="#facts"><span class="no">07</span>Credentials</a></li>
+<li><a href="#contact"><span class="no">08</span>お問い合わせ</a></li>
+</ul>
+<p class="meta">Qianzhi Haiou（青島）人工智能科技有限公司 · 青島市、山東省</p>
+</nav>
+
+<section class="hero" id="top">
+<div class="wrap">
+<p class="eyebrow">AIアプリケーション · 研究と実装</p>
+<h1>AIを、<br/><span class="hl">本当に使える形に</span></h1>
+<p class="lead">千智海欧は、AIの応用研究と実装に取り組むテクノロジー企業です。大規模モデル、アルゴリズム、エンジニアリングを、企業が実際に使える製品とソリューションに変えます。</p>
+
+<div class="hero-actions">
+<a class="btn btn-primary" href="#capabilities">できること</a>
+<a class="btn btn-ghost" href="#contact">お問い合わせ</a>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">会社概要</span></p>
+<h2 class="sec-title">千智海欧について</h2>
+<p class="sec-sub">「実装」を最優先するAI企業。</p>
+</div>
+<div class="about-grid about">
+<div class="reveal">
+<p>千智海欧（青島）人工智能科技有限公司は2021年に設立され、中国山東省青島市西海岸新区（黄島）に拠点を置いています。創業当初から「実装重視型」のAI企業として歩んできました。</p>
+
+<p>私たちの問いはシンプルです。AI技術はどうすれば本当に業務に入り、価値を生むのか。そのために、能力をソフトウェア、アルゴリズム、データサービスとして届けられる形に分解し、デモや資料で終わらせません。</p>
+
+<p>AIアプリケーションの開発から、アルゴリズム、ビッグデータ、IoTまで、一つの筋で取り組みます。技術を企業の中で動かし、使え続け、測定できる状態にすることです。</p>
+
+</div>
+<div class="stat-row reveal">
+<div class="stat"><div class="num">2021</div><div class="lab">設立</div></div>
+<div class="stat"><div class="num">青島</div><div class="lab">西海岸新区</div></div>
+<div class="stat"><div class="num">AI</div><div class="lab">AI応用</div></div>
+<div class="stat"><div class="num">知財+</div><div class="lab">研究開発</div></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="capabilities">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">できること</span></p>
+<h2 class="sec-title">できること</h2>
+<p class="sec-sub">以下の分野は、当社の営業許可に記載された事業範囲に対応し、実際に研究開発へ投資している領域です。</p>
+</div>
+<div class="grid reveal">
+<div class="card">
+<div class="idx">01</div>
+<h3>AIアプリケーションソフトウェア開発</h3>
+<p>具体的な業務シーン向けのAIアプリケーションとシステムを開発し、モデル能力を実際に使える製品へと仕上げます。</p>
+
+</div>
+<div class="card">
+<div class="idx">02</div>
+<h3>AIアルゴリズムと基盤ソフトウェア</h3>
+<p>アルゴリズム研究、モデル学習、推論最適化、そしてそれらを支える基盤ソフトウェアとツールチェーン。</p>
+
+</div>
+<div class="card">
+<div class="idx">03</div>
+<h3>ビッグデータサービス</h3>
+<p>データの収集、ガバナンス、計算、洞察。AIに信頼できる「燃料」と改善のフィードバックを提供します。</p>
+
+</div>
+<div class="card">
+<div class="idx">04</div>
+<h3>IoT技術と応用</h3>
+<p>デバイス接続、エッジコンピューティング、IoTデータ連携により、AIを物理世界と現場へ届けます。</p>
+
+</div>
+<div class="card">
+<div class="idx">05</div>
+<h3>公共サービスプラットフォームと技術コンサルティング</h3>
+<p>機関や企業向けに、AIプラットフォーム構築、技術選定、実装までのコンサルティングを提供します。</p>
+
+</div>
+<div class="card">
+<div class="idx">06</div>
+<h3>業界ソリューション</h3>
+<p>上記の能力を組み合わせ、ドキュメント知能、インテリジェントQ&amp;A、データ洞察などの領域でエンドツーエンドの実装を行います。</p>
+
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="approach">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">私たちの考え</span></p>
+<h2 class="sec-title">私たちの進め方</h2>
+<p class="sec-sub">「やる価値があるか」を判断するための、シンプルな原則です。</p>
+</div>
+<div class="principle reveal">
+<div class="row">
+<div class="no">01</div>
+<div><h3>実装重視</h3><p>流行を追いません。業務で使えるか、使う価値があるかを先に見てから投資を決めます。</p></div>
+</div>
+<div class="row">
+<div class="no">02</div>
+<div><h3>データドリブン</h3><p>直感や資料ではなく、実際のデータとフィードバックで改善します。</p></div>
+</div>
+<div class="row">
+<div class="no">03</div>
+<div><h3>制御可能で説明可能</h3><p>重要な場面では人による介入と結果の追跡可能性を残し、AIが信頼されるようにします。</p></div>
+</div>
+<div class="row">
+<div class="no">04</div>
+<div><h3>エンジニアリング優先</h3><p>見た目が良くても実装できない案より、安定して動く案を優先します。</p></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="scenes">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">応用分野</span></p>
+<h2 class="sec-title">注力する応用分野</h2>
+<p class="sec-sub">当社の能力が対応できる典型的なシーンです。実際の実装は、お客様の業務とデータに合わせて進めます。</p>
+</div>
+<div class="scene reveal">
+<div class="item">
+<h3>インテリジェント文書処理</h3>
+<p>契約書、報告書、フォームなどの非構造化文書の抽出、レビュー、生成。</p>
+
+</div>
+<div class="item">
+<h3>インテリジェントQ&amp;Aとカスタマーサポート</h3>
+<p>企業独自の知識に基づくアシスタントと対話システム。</p>
+
+</div>
+<div class="item">
+<h3>データ洞察</h3>
+<p>業務データから異常、傾向、実行可能な提案を自動で見つけます。</p>
+
+</div>
+<div class="item">
+<h3>デバイスとIoTインテリジェンス</h3>
+<p>IoTデータを活用した予知保全と運用最適化。</p>
+
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="products">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">製品</span></p>
+<h2 class="sec-title">製品</h2>
+<p class="sec-sub">能力を製品にすることが、私たちの「実装」への最も直接的な答えです。「Little Pianist」はその一つで、ピアノ練習を「練習・指導・管理」の3つのシステムに分けています。</p>
+</div>
+<div class="product reveal">
+<div class="product-head">
+<div class="product-title">
+<img alt="Little Pianist アプリアイコン" class="product-icon" height="52" src="../assets/img/xiaoqintong-icon.png" width="52"/>
+<div>
+<p class="product-tag">PRODUCT</p>
+<h3>Little Pianist</h3>
+<p class="product-lead">ピアノ練習のための3つのシステム。子どもは自宅で演奏し、先生は遠隔で課題を出してレッスンを振り返り、管理者はアカウント、コンテンツ、運用データを一か所で管理します。</p>
+
+</div>
+</div>
+<ul class="product-meta">
+<li><span class="k">プラットフォーム</span>Android · Web</li>
+<li><span class="k">形態</span>App + App + Web</li>
+<li><span class="k">言語</span>8言語</li>
+<li><span class="k">ネットワーク</span>基本練習はオフラインでも利用可能</li>
+</ul>
+</div>
+<div class="product-film">
+<div class="film-frame">
+<video aria-label="Little Pianist ブランドフィルム：子どもの練習を最後まで" controls="" playsinline="" poster="../assets/img/xiaoqintong-promo-poster.jpg" preload="none">
+<source src="../assets/video/xiaoqintong-promo.mp4" type="video/mp4"/>お使いのブラウザでは動画を再生できません。<a href="../assets/video/xiaoqintong-promo.mp4">ダウンロードして視聴する</a>.</video>
+</div>
+<div class="film-meta">
+<p class="film-kicker">ブランドフィルム · 2026.12</p>
+<p class="film-title">子どもの練習を、最後の一回まで一緒に</p>
+<p class="film-note">30秒で練習の流れを紹介 · 中国語のブランドフィルム。実際の画面はアプリと異なる場合があります。</p>
+</div>
+</div>
+<div class="shots">
+<div class="shots-head">
+<p class="film-kicker">画面</p>
+<p class="shots-note">Android実機のスクリーンショット · 中国語UI</p>
+</div>
+<div class="shots-grid">
+<figure class="shot">
+<img alt="Little Pianist ホーム：「二匹の虎」を選んだ譜面とキーボード" height="1780" loading="lazy" src="../assets/img/xiaoqintong-shot-home.jpg" width="1080"/>
+<figcaption><b>ホーム</b>· 曲選び、譜面、キーボード</figcaption>
+</figure>
+<figure class="shot">
+<img alt="Little Pianist 音読み：G#4を弾く" height="1900" loading="lazy" src="../assets/img/xiaoqintong-shot-notes.jpg" width="1080"/>
+<figcaption><b>音読み</b>· 一音ずつの判定と進捗</figcaption>
+</figure>
+<figure class="shot">
+<img alt="Little Pianist 結果：5つ星、正答率100%" height="1600" loading="lazy" src="../assets/img/xiaoqintong-shot-result.jpg" width="1080"/>
+<figcaption><b>結果</b>· 5つ星と4次元のフィードバック</figcaption>
+</figure>
+</div>
+</div>
+<div class="systems">
+<article class="system">
+<div class="idx">01 · 練習</div>
+<h4>生徒用アプリ</h4>
+<p class="sys-en">生徒用アプリ · 練習</p>
+<p>子どものための練習アプリ。電子ピアノまたは画面キーボードに接続し、譜面全体に沿って練習し、その場で採点と星のフィードバックを得られます。</p>
+
+<ul>
+<li>USB / BLE-MIDI 電子ピアノ接続、再接続と打鍵遅延のキャリブレーション</li>
+<li>譜面全体の表示と追奏：片手、速度、ループ、メトロノーム、区間</li>
+<li>音読み、視奏、音符の階段。練習記録と保護者レポート</li>
+<li>81曲の同梱曲、MusicXMLインポート、オンライン曲庫</li>
+</ul>
+</article>
+<article class="system">
+<div class="idx">02 · 指導</div>
+<h4>先生用アプリ</h4>
+<p class="sys-en">先生用アプリ · 指導と振り返り</p>
+<p>先生のためのポータブルワークスペース。生徒名簿とレッスンレポートを確認し、課題を出し、レッスンコメントを書けます。コメントは生徒のレポートに表示されます。</p>
+
+<ul>
+<li>先生ログイン、生徒名簿、6桁の連携コード</li>
+<li>課題コード / QRコードで出題。生徒はスキャンして取り込み</li>
+<li>レッスンレポートとコメント。PNG / PDFで書き出し</li>
+<li>授業伴奏は採点せずデモのみ。曲庫と課題テンプレート付き</li>
+</ul>
+</article>
+<article class="system">
+<div class="idx">03 · 管理</div>
+<h4>Web管理</h4>
+<p class="sys-en">Web管理 · 運用</p>
+<p>運用担当者向けの軽量なWebコンソール。連携、課題、レッスン振り返り、リリース記録を一か所にまとめ、コンテンツ、テンプレート、バックアップを管理します。</p>
+
+<ul>
+<li>先生アカウント、生徒連携、課題と振り返りを一元管理</li>
+<li>レッスンコメントとレポートを保管。データ書き出しに対応</li>
+<li>曲庫、課題テンプレート、多言語文言のチェック</li>
+<li>ログイン制限、セッション無効化、バックアップ/復元</li>
+</ul>
+</article>
+</div>
+<p class="product-flow"><span class="step">先生が課題を出し</span><span class="arrow">→</span><span class="step">子どもが自宅で練習</span><span class="arrow">→</span><span class="step">先生が振り返りとコメント</span><span class="arrow">→</span><span class="step">保護者がフィードバックを確認</span></p>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section class="soft" id="coming">
+<div class="wrap">
+<div class="section-head reveal" style="text-align:center;">
+<p class="kicker" style="justify-content:center;"><span class="zh">近日公開</span></p>
+<h2 class="sec-title">アプリをアプリストアで公開予定</h2>
+</div>
+<div class="coming reveal">
+<p class="lead">「Little Pianist」と、今後登場するAI駆動のアプリを、Google Playなどのアプリストアで順次公開します。</p>
+
+<div class="chips">
+<span class="chip strong">Google Play</span>
+<span class="chip strong">Apple App Store</span>
+<span class="chip">その他のプラットフォームも順次対応</span>
+</div>
+</div>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="facts">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">会社情報</span></p>
+<h2 class="sec-title">会社情報</h2>
+<p class="sec-sub">以下は、営業許可証から抽出した公開情報です。確認用に掲載しています。</p>
+</div>
+<div class="facts reveal">
+<div class="row"><div class="k">会社名</div><div class="v">千智海欧（青島）人工智能科技有限公司</div></div>
+<div class="row"><div class="k">企業類型</div><div class="v">有限責任会社（自然人投資または控股）</div></div>
+<div class="row"><div class="k">設立日</div><div class="v mono">2021年11月11日</div></div>
+<div class="row"><div class="k">住所</div><div class="v">中国山東省青島市西海岸新区（黄島）</div></div>
+<div class="row"><div class="k">事業範囲</div><div class="v">AIアプリケーションソフトウェア開発；AI公共サービスプラットフォーム技術コンサルティング；ソフトウェア開発；AI理論・アルゴリズムソフトウェア開発；AI基盤ソフトウェア開発；ビッグデータサービス；IoT技術サービス；IoT技術研究開発；IoT応用サービス。</div></div>
+</div>
+<p class="note-box">注：登記機関と承認日は営業許可証の原本に準じます。法定代表者と統一社会信用コードはプライバシー保護のため非公開です。確認が必要な場合は、下記までお問い合わせください。<br/></p>
+</div>
+</section>
+<hr class="hair"/>
+
+<section id="contact">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="kicker"><span class="zh">お問い合わせ</span></p>
+<h2 class="sec-title">お問い合わせ</h2>
+<p class="sec-sub">商談、技術相談、共同研究開発など、お気軽にご連絡ください。</p>
+</div>
+<div class="contact-grid contact reveal">
+<div class="item">
+<div class="k">住所</div>
+<div class="v">中国山東省青島市西海岸新区（黄島）</div>
+</div>
+
+<div class="item">
+<div class="k">ビジネスメール</div>
+<div class="v"><a href="mailto:qzhoai@163.com">qzhoai@163.com</a></div>
+</div>
+<div class="item">
+<div class="k">連携方法</div>
+<div class="v">商談 · 技術相談 · 共同研究開発 · プラットフォーム構築</div>
+</div>
+<div class="item">
+<div class="k">所在地</div>
+<div class="v">中国山東省青島市西海岸新区（黄島）</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-top">
+<img alt="" class="mark" src="../assets/img/mark.png"/>
+<span class="name">千智海欧（青島）人工智能科技有限公司</span>
+</div>
+<p class="footer-meta">© 2021–2026 千智海欧（青島）人工智能科技有限公司 · AI応用の実装<br/>
+<br/>
+<span class="ai-friendly">本サイトはAIフレンドリーです</span>。構造化データ（JSON-LD）を含み、検索エンジンとAIが理解しやすい形にしています。<br/>
+
+</p>
+</div>
+</footer>
+<script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var overlay = document.getElementById('navOverlay');
+      var close = document.getElementById('navClose');
+      function open() { overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); toggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+      function shut() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+      toggle.addEventListener('click', open);
+      close.addEventListener('click', shut);
+      overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', shut); });
+
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add('in'); });
+      }
+    })();
+  </script>
+</body>
+</html>
