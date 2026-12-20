@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ywanb3-ai.github.io/qianzhi-haiou-h5/sitemap.xml
