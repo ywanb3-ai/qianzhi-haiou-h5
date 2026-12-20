@@ -200,7 +200,6 @@ section{padding:clamp(64px,11vw,104px) 0;}
 
 /* ---------- 响应式升级 ---------- */
 @media (min-width:560px){
-  .stat-row{grid-template-columns:repeat(4,1fr);}
   .scene{grid-template-columns:1fr 1fr;}
 }
 @media (min-width:760px){
