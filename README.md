@@ -34,6 +34,7 @@ python3 scripts/build_i18n.py --all
 - 英文文案在 `i18n/en.json`（中文→英文）；中文页面沿用模板里的中英双语排版。
 - 8 种语言已全部上线；新增语言时在 `i18n/` 添加 `<lang>.json` 后重跑构建即可。
 - 非中文页使用英文字幕版品牌片与英文封面（`xiaoqintong-promo-en.mp4` / `xiaoqintong-promo-poster-en.jpg`）；中文页使用中文原片。
+- 非中文页使用英文界面截图（`xiaoqintong-shot-*-en.jpg`）；中文页使用中文截图。
 
 ## 部署
 

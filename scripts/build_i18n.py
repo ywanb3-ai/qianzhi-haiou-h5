@@ -231,6 +231,11 @@ def localize_media(soup: BeautifulSoup, lang: str) -> None:
     for a in soup.select('.film-frame a[href]'):
         if a.get("href", "").endswith("xiaoqintong-promo.mp4"):
             a["href"] = "assets/video/xiaoqintong-promo-en.mp4"
+    dims = {"home": (1080, 1920), "notes": (1080, 2080), "result": (1080, 1820)}
+    for name in ("home", "notes", "result"):
+        for img in soup.select(f'img[src$="xiaoqintong-shot-{name}.jpg"]'):
+            img["src"] = f"assets/img/xiaoqintong-shot-{name}-en.jpg"
+            img["width"], img["height"] = map(str, dims[name])
 
 
 def add_head(soup: BeautifulSoup, lang: str, meta: dict) -> None:

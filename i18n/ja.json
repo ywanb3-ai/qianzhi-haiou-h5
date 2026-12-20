@@ -87,7 +87,6 @@
     "BRAND FILM · 2026.12": "ブランドフィルム · 2026.12",
     "Practice every take with your child": "子どもの練習を、最後の一回まで一緒に",
     "SCREENS": "画面",
-    "Android device screenshots · Chinese UI": "Android実機のスクリーンショット · 中国語UI",
     "Home": "ホーム",
     "· Song, score and keyboard": "· 曲選び、譜面、キーボード",
     "Note finding": "音読み",
@@ -150,7 +149,8 @@
     "© 2021–2026 Qianzhi Haiou (Qingdao) Artificial Intelligence Technology Co., Ltd. · Applied AI, deployed.": "© 2021–2026 千智海欧（青島）人工智能科技有限公司 · AI応用の実装",
     "This site is AI-friendly": "本サイトはAIフレンドリーです",
     ", with structured data (JSON-LD) for search engines and AI agents.": "。構造化データ（JSON-LD）を含み、検索エンジンとAIが理解しやすい形にしています。",
-    "A 30-second look at the practice loop · English-subtitled brand film; actual UI may differ.": "30秒で練習の流れを紹介 · 英語字幕付きブランドフィルム。実際の画面はアプリと異なる場合があります。"
+    "A 30-second look at the practice loop · English-subtitled brand film; actual UI may differ.": "30秒で練習の流れを紹介 · 英語字幕付きブランドフィルム。実際の画面はアプリと異なる場合があります。",
+    "Android device screenshots · English UI": "Android実機のスクリーンショット · 英語UI"
   },
   "attrs": {
     "Qianzhi Haiou home": "千智海欧ホーム",
