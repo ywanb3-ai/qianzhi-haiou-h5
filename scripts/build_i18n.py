@@ -219,6 +219,20 @@ def available_langs() -> set[str]:
     return out
 
 
+def localize_media(soup: BeautifulSoup, lang: str) -> None:
+    if lang == "zh":
+        return
+    video = soup.select_one(".film-frame video")
+    if video:
+        video["poster"] = "assets/img/xiaoqintong-promo-poster-en.jpg"
+    for source in soup.select(".film-frame source"):
+        if source.get("src", "").endswith("xiaoqintong-promo.mp4"):
+            source["src"] = "assets/video/xiaoqintong-promo-en.mp4"
+    for a in soup.select('.film-frame a[href]'):
+        if a.get("href", "").endswith("xiaoqintong-promo.mp4"):
+            a["href"] = "assets/video/xiaoqintong-promo-en.mp4"
+
+
 def add_head(soup: BeautifulSoup, lang: str, meta: dict) -> None:
     code, html_lang, directory, _, og_locale = LANG_BY_CODE[lang]
     page_url = SITE + (directory + "/" if directory else "")
@@ -238,6 +252,9 @@ def add_head(soup: BeautifulSoup, lang: str, meta: dict) -> None:
     set_meta("property", "og:title", meta["ogTitle"])
     set_meta("property", "og:description", meta["ogDescription"])
     set_meta("property", "og:image:alt", meta["ogImageAlt"])
+    og_image = SITE + ("assets/img/xiaoqintong-og-en.jpg" if lang != "zh" else "assets/img/xiaoqintong-og.jpg")
+    set_meta("property", "og:image", og_image)
+    set_meta("name", "twitter:image", og_image)
     set_meta("property", "og:locale", og_locale)
     set_meta("property", "og:type", "website")
 
@@ -295,8 +312,9 @@ def localize_jsonld(soup: BeautifulSoup, lang: str, meta: dict) -> None:
         elif typ == "VideoObject":
             data["name"] = meta["videoName"]
             data["description"] = meta["videoDescription"]
-            data["thumbnailUrl"] = SITE + "assets/img/xiaoqintong-promo-poster.jpg"
-            data["contentUrl"] = SITE + "assets/video/xiaoqintong-promo.mp4"
+            suffix = "" if lang == "zh" else "-en"
+            data["thumbnailUrl"] = SITE + f"assets/img/xiaoqintong-promo-poster{suffix}.jpg"
+            data["contentUrl"] = SITE + f"assets/video/xiaoqintong-promo{suffix}.mp4"
             data["embedUrl"] = page_url + "#products"
             if "publisher" in data:
                 data["publisher"]["name"] = meta["orgName"]
@@ -350,6 +368,7 @@ def build_lang(lang: str, en_dom: BeautifulSoup | None = None) -> None:
         localize_jsonld(soup, lang, data["meta"])
     add_head(soup, lang, data["meta"])
     add_switcher(soup, lang, prefix)
+    localize_media(soup, lang)
     rewrite_assets(soup, prefix)
     out_dir = os.path.join(ROOT, directory) if directory else ROOT
     os.makedirs(out_dir, exist_ok=True)

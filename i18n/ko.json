@@ -86,7 +86,6 @@
     "download it": "다운로드하여 보기",
     "BRAND FILM · 2026.12": "브랜드 필름 · 2026.12",
     "Practice every take with your child": "아이의 연습을 마지막 한 번까지 함께",
-    "A 30-second look at the practice loop · Chinese-language brand film; actual UI may differ": "30초로 연습 흐름을 소개 · 중국어 브랜드 필름. 실제 화면은 앱과 다를 수 있습니다.",
     "SCREENS": "화면",
     "Android device screenshots · Chinese UI": "Android 실기기 스크린샷 · 중국어 UI",
     "Home": "홈",
@@ -150,7 +149,8 @@
     "Location": "소재지",
     "© 2021–2026 Qianzhi Haiou (Qingdao) Artificial Intelligence Technology Co., Ltd. · Applied AI, deployed.": "© 2021–2026 천즈하이어우(칭다오) 인공지능과학기술유한공사 · AI 응용 구현",
     "This site is AI-friendly": "본 사이트는 AI 친화적입니다",
-    ", with structured data (JSON-LD) for search engines and AI agents.": ". 검색엔진과 AI가 이해할 수 있도록 구조화 데이터(JSON-LD)를 포함합니다."
+    ", with structured data (JSON-LD) for search engines and AI agents.": ". 검색엔진과 AI가 이해할 수 있도록 구조화 데이터(JSON-LD)를 포함합니다.",
+    "A 30-second look at the practice loop · English-subtitled brand film; actual UI may differ.": "30초로 연습 흐름을 소개 · 영어 자막 브랜드 필름. 실제 화면은 앱과 다를 수 있습니다."
   },
   "attrs": {
     "Qianzhi Haiou home": "천즈하이어우 홈",

@@ -86,7 +86,6 @@
     "download it": "descargarlo",
     "BRAND FILM · 2026.12": "PELÍCULA DE MARCA · 2026.12",
     "Practice every take with your child": "Practica cada pasada con tu hijo",
-    "A 30-second look at the practice loop · Chinese-language brand film; actual UI may differ": "Un vistazo de 30 segundos al ciclo de práctica · Película de marca en chino; la interfaz real puede variar.",
     "SCREENS": "PANTALLAS",
     "Android device screenshots · Chinese UI": "Capturas de dispositivos Android · Interfaz en chino",
     "Home": "Inicio",
@@ -150,7 +149,8 @@
     "Location": "Ubicación",
     "© 2021–2026 Qianzhi Haiou (Qingdao) Artificial Intelligence Technology Co., Ltd. · Applied AI, deployed.": "© 2021–2026 Qianzhi Haiou (Qingdao) Artificial Intelligence Technology Co., Ltd. · IA aplicada, implantada.",
     "This site is AI-friendly": "Este sitio es compatible con IA",
-    ", with structured data (JSON-LD) for search engines and AI agents.": ", con datos estructurados (JSON-LD) para buscadores y agentes de IA."
+    ", with structured data (JSON-LD) for search engines and AI agents.": ", con datos estructurados (JSON-LD) para buscadores y agentes de IA.",
+    "A 30-second look at the practice loop · English-subtitled brand film; actual UI may differ.": "Un vistazo de 30 segundos al ciclo de práctica · Película de marca con subtítulos en inglés; la interfaz real puede variar."
   },
   "attrs": {
     "Qianzhi Haiou home": "Inicio de Qianzhi Haiou",
