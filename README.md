@@ -40,6 +40,32 @@ python3 scripts/build_i18n.py --all
 
 仓库根目录即站点根，推送到 `main` 分支后，在仓库 **Settings → Pages** 选择 `main` 分支 `/ (root)` 启用。
 
+### 自有服务器发布（123.56.117.253，Caddy）
+
+```bash
+./scripts/deploy.sh                  # 构建 + 上传 + 切 current 软链 + 自检
+./scripts/deploy.sh list             # 查看服务器上的版本（* 为当前）
+./scripts/deploy.sh rollback [版本]  # 回滚到上一版 / 指定版本
+```
+
+- 脚本会先跑 `build_i18n.py --all --site "$SITE_URL"`，只上传运行站点需要的文件（排除 `templates/ scripts/ i18n/ shot-*.png` 等），发布到服务器 `/srv/www/qianzhi-haiou/releases/<时间戳>/`，原子切换 `current` 软链，默认保留最近 5 个版本。
+- 域名就绪后：`SITE_URL=https://新域名/ ./scripts/deploy.sh`，并把 `/opt/caddy/Caddyfile` 的 `:80` 改为 `新域名 { ... }`（Caddy 自动申请 HTTPS）。
+- 服务器端配置在 `/opt/caddy/`（`docker-compose.yml` + `Caddyfile`），Caddy 以 host 网络运行，站点目录 `/srv/www` 只读挂载。
+
+### 新增静态站点
+
+一个 Caddy 进程独占 80/443，按域名分发；每个站点在 `/opt/caddy/Caddyfile` 里加一块，root 指向 `/srv/www/<站点>/current`，再 `import static_site`（公共的 gzip、file_server、安全头都在这个 snippet 里）：
+
+```caddyfile
+# 域名下来前先用临时端口（需在安全组放行），验证后再换成域名
+:8081 {
+	root * /srv/www/<站点>/current
+	import static_site
+}
+```
+
+发布时用 `SITE_NAME=<站点> SITE_URL=<访问地址>/ ./scripts/deploy.sh`，脚本会建好 `releases/` 并切换 `current`。改完 Caddyfile 后 `docker exec caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` 再 `reload`。
+
 ## 内容来源
 
 公司名称、企业类型、成立日期、住所、经营范围等公开工商信息，提取自 `company-info/` 下的营业执照 OCR（见 `company-info/千智海欧-工商信息.md`）；法定代表人、统一社会信用代码不在网页展示。

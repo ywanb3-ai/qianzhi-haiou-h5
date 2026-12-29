@@ -5,6 +5,7 @@ Usage:
   python3 scripts/build_i18n.py --check en     # list untranslated Chinese strings
   python3 scripts/build_i18n.py --lang en      # build one language
   python3 scripts/build_i18n.py --all          # build every available language
+  python3 scripts/build_i18n.py --all --site https://example.com/  # canonical/hreflang/sitemap 用指定站点地址
 
 Source of truth:
   templates/index.html  Chinese + English bilingual template
@@ -410,11 +411,18 @@ def write_sitemap() -> None:
 
 
 def main() -> None:
+    global SITE
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--check", metavar="LANG")
+    ap.add_argument(
+        "--site",
+        default=SITE,
+        help="canonical base URL used in canonical/hreflang/sitemap (default: %(default)s)",
+    )
     args = ap.parse_args()
+    SITE = args.site if args.site.endswith("/") else args.site + "/"
 
     if args.check:
         if args.check != "en":
